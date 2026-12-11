@@ -1,0 +1,35 @@
+add_library(address_book
+    address_book.cpp
+)
+
+target_include_directories(address_book
+    PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+# Optional OpenSSL linking
+if(BUILD_OPENSSL)
+    find_package(OpenSSL REQUIRED)
+
+    target_link_libraries(address_book
+        PUBLIC OpenSSL::SSL OpenSSL::Crypto
+    )
+
+    target_compile_definitions(address_book
+        PUBLIC USE_OPENSSL
+    )
+endif()
+
+# Install library
+install(
+    TARGETS address_book
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+    RUNTIME DESTINATION bin
+)
+
+# Install header
+install(
+    FILES address_book.h
+    DESTINATION include
+)

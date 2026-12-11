@@ -1,0 +1,19 @@
+enable_testing()
+
+add_executable(address_book_tests
+    test_address_book.cpp
+)
+
+target_link_libraries(address_book_tests
+    PRIVATE address_book
+)
+
+add_test(
+    NAME AddressBookTests
+    COMMAND address_book_tests
+)
+
+install(
+    TARGETS address_book_tests
+    RUNTIME DESTINATION bin
+)
